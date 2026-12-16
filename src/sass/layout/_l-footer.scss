@@ -1,0 +1,58 @@
+@use "../global" as g;
+
+// フッター（黒い帯：ロゴ・住所・コピーライト・ページの上に戻るボタン）
+// ※上の DOWNLOAD／CONTACT の帯は p-cta（別のセクション）
+.l-footer {
+  position: relative;
+  color: g.$color-white;
+  background-color: g.$color-text;
+}
+
+.l-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: g.rclamp(78, 130, 375, 1280) g.$content-padding-sp g.rem(16); // ロゴがSVGで行間がないぶん、カンプより上を少し広げている
+}
+
+.l-footer__logo {
+  width: g.rclamp(279, 363, 375, 1280);
+
+  img {
+    width: 100%;
+  }
+}
+
+.l-footer__address {
+  margin-top: g.rclamp(30, 33, 375, 1280);
+  font-size: g.rem(14);
+  font-style: normal;
+  font-weight: 500;
+  line-height: g.rem(24);
+}
+
+.l-footer__copyright {
+  margin-top: g.rclamp(38, 76, 375, 1280);
+  font-size: g.rclamp(12, 14, 375, 1280);
+  font-weight: 500;
+  text-align: center;
+
+  small {
+    font-size: inherit;
+  }
+}
+
+// ページの上に戻るボタン（右下）
+.l-footer__pagetop {
+  position: absolute;
+  right: g.rclamp(10, 20, 375, 1280);
+  bottom: g.rclamp(20, 40, 375, 1280);
+  width: g.rem(40);
+  transition: opacity 0.3s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}

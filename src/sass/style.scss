@@ -1,0 +1,6 @@
+// 読み込む順番：土台 → 枠 → 部品 → セクション → 調整
+@use "./foundation";
+@use "./layout";
+@use "./component";
+@use "./project";
+@use "./utility";

@@ -1,0 +1,36 @@
+# 画像（png・jpg・webp など）は除外しない：GitHubだけでサイトを完全に戻せるようにするため
+# 公開・非公開は案件の種類で決まる（ポートフォリオ＝公開／お客様案件＝非公開。CLAUDE.md の 7-1）
+
+# 秘密の情報（公開リポジトリに入れない）
+.env
+.env.*
+
+# デザインの元ファイル（重いので入れない。iCloudに保管）
+*.psd
+*.ai
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Claude Code（個人の設定と作業用のコピー）
+.claude/settings.local.json
+.claude/worktrees/
+
+# Sass
+.sass-cache/
+*.css.map
+
+# npm
+node_modules/
+
+# /fix で直す前に取っておくコピー（Gitのない案件用）
+_backup/
+
+# 社内用のメモ・AI用の設定（公開しない。パソコンの中だけに置く）
+/CLAUDE.md
+/README.md
+/docs/
+/.claude/
+/.mcp.json

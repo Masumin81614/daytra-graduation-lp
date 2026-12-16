@@ -1,0 +1,21 @@
+@use "../global" as g;
+
+// セクションの見出し（大きな英語の斜体＋小さな日本語）
+.c-section-title {
+  line-height: 1.2;
+  color: g.$color-main;
+}
+
+.c-section-title__en {
+  display: block;
+  font-family: g.$font-en;
+  font-size: g.rclamp(52, 100, 375, 1280);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.c-section-title__ja {
+  display: block;
+  font-size: g.rclamp(16, 24, 375, 1280);
+  font-weight: 700;
+}

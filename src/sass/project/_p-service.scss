@@ -1,0 +1,150 @@
+@use "../global" as g;
+
+// サービス（番号つきの写真カード3つ。PCでは階段のように少しずつ下げて並べる）
+.p-service {
+  position: relative;
+  isolation: isolate; // 後ろの背景（z-index: -1）を、このセクションの中だけで重ねる
+  padding-block: g.rem(60) g.rem(167);
+  overflow: hidden;
+
+  @include g.mq(lg) {
+    padding-block: g.rem(119) g.rem(109);
+  }
+
+  // ななめの水色背景（角度は「当社について」と同じ）。PCでは下がセクションの外まで続き、そこで切れる
+  &::before {
+    --slope: min(17.58vw, #{g.rem(340)});
+
+    position: absolute;
+    inset: 48.8% 0 g.rem(60);
+    z-index: -1;
+    content: "";
+    background-color: g.$color-bg-light;
+    clip-path: polygon(0 0, 100% var(--slope), 100% 100%, 0 calc(100% - var(--slope)));
+
+    @include g.mq(lg) {
+      inset: g.rem(564) 0 g.rem(-125);
+    }
+  }
+}
+
+// スマホ：見出し → カード → View more　／　PC：上の段に見出しとView more、下の段にカード
+.p-service__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include g.mq(lg) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: g.rem(30);
+    align-items: center;
+  }
+}
+
+.p-service__cards {
+  display: grid;
+  gap: g.rem(18);
+  margin-top: g.rem(12);
+
+  @include g.mq(lg) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: g.rclamp(40, 70, 1024, 1280);
+    align-items: start;
+    margin-top: 0;
+  }
+}
+
+.p-service__more {
+  justify-self: end;
+  margin-top: g.rem(28);
+
+  @include g.mq(lg) {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+// カード1枚
+.p-service__card {
+  --title-shift: #{g.rem(15)}; // タイトルが写真の左へはみ出す長さ
+
+  width: 100%;
+  max-width: g.rem(400);
+  padding-top: g.rem(56); // 番号が写真の上に出るぶん
+  padding-left: var(--title-shift);
+  margin-inline: auto;
+
+  // タブレット：写真の右に文章を置く
+  @include g.mq(md) {
+    display: grid;
+    grid-template-columns: g.rem(320) minmax(0, 1fr);
+    column-gap: g.rem(40);
+    align-items: center;
+    max-width: none;
+  }
+
+  @include g.mq(lg) {
+    --title-shift: #{g.rclamp(15, 32, 1024, 1280)};
+
+    display: block;
+    padding-left: 0;
+
+    // 2枚目・3枚目を少しずつ下げる
+    &:nth-child(2) {
+      margin-top: g.rem(59);
+    }
+
+    &:nth-child(3) {
+      margin-top: g.rem(119);
+    }
+  }
+}
+
+.p-service__visual {
+  position: relative;
+}
+
+.p-service__img {
+  width: 100%;
+  aspect-ratio: 320 / 427;
+  object-fit: cover;
+}
+
+// 番号（紺の文字に、右下へずらした白い影）
+.p-service__number {
+  position: absolute;
+  top: g.rem(-56);
+  right: g.rem(4);
+  font-family: g.$font-en;
+  font-size: g.rem(100);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  color: g.$color-main;
+  text-shadow: 4px 4px 0 g.$color-white;
+}
+
+.p-service__title {
+  position: absolute;
+  bottom: g.rem(29);
+  left: calc(var(--title-shift) * -1);
+  font-size: min(#{g.rem(28)}, 7.5vw); // 375pxより小さいスマホでは、はみ出さないように縮める
+  font-weight: 700;
+  line-height: 1.75;
+  color: g.$color-main;
+  white-space: nowrap;
+}
+
+// 行ごとの白い背景
+.p-service__title-text {
+  background-color: g.$color-white;
+}
+
+.p-service__text {
+  margin-top: g.rem(14);
+  font-size: g.rem(14);
+  font-weight: 500;
+  line-height: calc(24 / 14);
+}

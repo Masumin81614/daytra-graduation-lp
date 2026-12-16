@@ -1,0 +1,13 @@
+{
+  "name": "site-starter",
+  "private": true,
+  "scripts": {
+    "dev": "sass --watch src/sass/style.scss:public/css/style.min.css",
+    "build": "sass src/sass/style.scss public/css/style.min.css --style=compressed --no-source-map",
+    "webp": "node scripts/webp.mjs"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "sharp": "^0.35.6"
+  }
+}

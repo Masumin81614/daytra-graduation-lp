@@ -1,0 +1,9 @@
+@use "../global" as g;
+
+// 中身の幅をそろえる箱。大きな画面では $content-width で止まり、真ん中に置かれる
+.l-container {
+  width: 100%;
+  max-width: calc(#{g.$content-width} + #{g.$content-padding-sp} * 2);
+  margin-inline: auto;
+  padding-inline: g.$content-padding-sp;
+}

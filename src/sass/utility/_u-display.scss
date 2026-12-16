@@ -1,0 +1,17 @@
+@use "../global" as g;
+
+// スマホだけ表示
+.u-sp-only {
+  @include g.mq(md) {
+    display: none;
+  }
+}
+
+// タブレット以上だけ表示
+.u-pc-only {
+  display: none;
+
+  @include g.mq(md) {
+    display: revert;
+  }
+}

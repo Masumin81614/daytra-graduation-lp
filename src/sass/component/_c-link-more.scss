@@ -1,0 +1,82 @@
+@use "../global" as g;
+
+// View more（文字＋丸に重なる矢印）
+// 基本：紺の文字＋黄色で塗った丸　／　--white：白い文字＋黄色い枠の丸（紺の背景用）
+.c-link-more {
+  display: inline-flex;
+  gap: g.rclamp(13, 19, 375, 1280);
+  align-items: center;
+  font-family: g.$font-en;
+  font-size: g.rclamp(20, 32, 375, 1280);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  color: g.$color-main;
+  white-space: nowrap;
+}
+
+.c-link-more--white {
+  color: g.$color-white;
+}
+
+.c-link-more__text {
+  padding-top: g.rclamp(6, 3, 375, 1280); // カンプに合わせて、文字を丸の中心より少し下げる
+}
+
+// 矢印の入れもの。丸は右端、線は左端から始まる
+.c-link-more__arrow {
+  position: relative;
+  width: g.rclamp(85, 122, 375, 1280);
+  height: g.rclamp(42, 54, 375, 1280);
+
+  // 丸
+  &::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    content: "";
+    background-color: g.$color-accent;
+    border: 2px solid g.$color-accent;
+    border-radius: 50%;
+
+    @include g.mq(lg) {
+      border-width: 3px;
+    }
+  }
+}
+
+.c-link-more--white .c-link-more__arrow::before {
+  background-color: transparent;
+}
+
+// 線（マウスをのせると右に伸びる）
+.c-link-more__line {
+  position: absolute;
+  top: g.rclamp(25, 30, 375, 1280);
+  left: 0;
+  width: g.rclamp(66, 97, 375, 1280);
+  height: 2px;
+  background-color: currentcolor;
+  transition: width 0.3s;
+
+  // 矢印の先（線の右端から、ななめ上に出る短い線）
+  &::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: g.rem(17);
+    height: 2px;
+    content: "";
+    background-color: currentcolor;
+    transform: rotate(37.5deg);
+    transform-origin: right center;
+  }
+}
+
+@media (any-hover: hover) {
+  .c-link-more:hover .c-link-more__line {
+    width: g.rclamp(101, 140, 375, 1280);
+  }
+}

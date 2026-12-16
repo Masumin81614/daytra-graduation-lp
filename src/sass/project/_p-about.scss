@@ -1,0 +1,121 @@
+@use "../global" as g;
+
+// 当社について（ななめの水色背景の上に、文章・写真・紺の写真パネルを重ねる）
+.p-about {
+  position: relative;
+  isolation: isolate; // 後ろに敷くもの（z-index: -1）を、このセクションの中だけで重ねる
+  padding-block: g.rem(60) g.rem(135);
+  overflow: hidden;
+
+  @include g.mq(lg) {
+    padding-block: g.rem(104) g.rem(243);
+  }
+
+  // ななめの水色背景。--slope は左右の高さの差（画面が広がっても角度は同じ。広すぎる画面では止める）
+  &::before {
+    --slope: min(17.58vw, #{g.rem(340)});
+
+    position: absolute;
+    inset: g.rclamp(167, 150, 375, 1280) 0 0;
+    z-index: -1;
+    content: "";
+    background-color: g.$color-bg-light;
+    clip-path: polygon(0 0, 100% var(--slope), 100% 100%, 0 calc(100% - var(--slope)));
+  }
+}
+
+// スマホ：縦に1列　／　PC：上の段に見出しとView more、下の段に文章と写真
+.p-about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include g.mq(lg) {
+    grid-template-columns: g.rem(379) minmax(0, 1fr);
+    column-gap: g.rem(40);
+    align-items: center;
+  }
+}
+
+.p-about__title {
+  @include g.mq(lg) {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+.p-about__text {
+  display: grid;
+  gap: g.rem(24);
+  margin-top: g.rem(67);
+  font-size: g.rem(14);
+  font-weight: 500;
+  line-height: calc(24 / 14);
+
+  @include g.mq(lg) {
+    grid-row: 2;
+    grid-column: 1;
+    margin-top: g.rem(28);
+  }
+}
+
+// 紺の写真パネル
+// スマホ：写真とView moreの後ろに敷き、右は画面の端まで伸ばす　／　PC：セクションの右側に敷く
+.p-about__panel {
+  position: relative;
+  z-index: -1;
+  grid-row: 3 / 5;
+  grid-column: 1;
+  margin: g.rem(30) (-(g.$content-padding-sp)) 0 g.rem(60);
+
+  @include g.mq(lg) {
+    position: absolute;
+    inset: 0 0 g.rem(150) calc(50% + #{g.rem(140)});
+    margin: 0;
+  }
+
+  // 写真の上に重ねる紺（80%）
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-color: rgba(g.$color-main, 0.8);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.p-about__img {
+  grid-row: 3;
+  grid-column: 1;
+  width: 100%;
+  margin-top: g.rem(70); // パネルの上の余白30px＋パネルから出る40px
+  aspect-ratio: 335 / 210;
+  object-fit: cover;
+  object-position: top;
+
+  @include g.mq(lg) {
+    grid-row: 2;
+    grid-column: 2;
+    margin-top: g.rem(28);
+    aspect-ratio: 681 / 426;
+  }
+}
+
+.p-about__more {
+  grid-row: 4;
+  grid-column: 1;
+  justify-self: end;
+  margin-block: g.rem(29) g.rem(39);
+
+  @include g.mq(lg) {
+    grid-row: 1;
+    grid-column: 2;
+    margin-block: 0;
+  }
+}

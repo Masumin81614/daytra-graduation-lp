@@ -1,0 +1,24 @@
+@use "./variables" as global;
+@use "sass:map";
+
+// 画面の幅ごとの上書き（スマホ優先）
+// 使い方：@include mq(md) { ... }  … 768px以上だけに効く
+@mixin mq($breakpoint: md) {
+  @if not map.has-key(global.$breakpoints, $breakpoint) {
+    @error "mq() に「#{$breakpoint}」はありません。md / lg / xl から選んでください";
+  }
+  @media #{map.get(global.$breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+// ホバーの動き（マウスのある画面だけに効く）
+// スマホでタップしたあと、ホバーの色が残ったままになる不具合を防ぐ
+// 使い方：.c-btn { @include g.hover { opacity: 0.7; } }
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

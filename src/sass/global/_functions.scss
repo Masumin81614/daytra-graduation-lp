@@ -1,0 +1,24 @@
+@use "sass:math";
+
+// px を rem に変える　例：rem(16) → 1rem
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// 画面の幅に合わせて、最小〜最大のあいだでなめらかに変える
+// 例：font-size: rclamp(24, 48, 375, 1440);
+//   → 375px の画面で 24px、1440px 以上で 48px（それより大きくはならない）
+@function rclamp($min, $max, $minViewport: 375, $maxViewport: 1440) {
+  $vwScale: math.div(($max - $min), ($maxViewport - $minViewport));
+  $baseOffset: $min - $minViewport * $vwScale;
+
+  $minValue: math.min($min, $max);
+  $maxValue: math.max($min, $max);
+
+  $minRem: math.div($minValue, 16);
+  $maxRem: math.div($maxValue, 16);
+  $baseOffsetRem: math.div($baseOffset, 16);
+  $vwScaleRem: $vwScale * 100;
+
+  @return clamp(#{$minRem}rem, #{$baseOffsetRem}rem + #{$vwScaleRem}vw, #{$maxRem}rem);
+}

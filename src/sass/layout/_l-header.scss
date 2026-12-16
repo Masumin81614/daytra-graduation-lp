@@ -1,0 +1,214 @@
+@use "../global" as g;
+
+// ヘッダー
+// スマホ：ロゴ＋メニューボタン。メニューは紺の板が下に開く
+// PC（lg 1024px以上）：ロゴ・メニュー・ボタン2つを横に並べる
+.l-header {
+  position: sticky; // スマホでメニューを開いたとき、ヘッダーが画面の上に残るように
+  top: 0;
+  z-index: 100;
+  background-color: g.$color-white;
+
+  @include g.mq(lg) {
+    position: static;
+  }
+}
+
+.l-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: g.rem(60);
+  padding-inline: g.rem(20);
+
+  @include g.mq(lg) {
+    height: auto;
+    padding: g.rem(16);
+  }
+}
+
+// ロゴ（1024〜1280pxのあいだは、横に収まるように少し小さくなる）
+.l-header__logo {
+  flex-shrink: 0;
+  width: g.rem(195);
+
+  @include g.mq(lg) {
+    width: g.rclamp(200, 279, 1024, 1280);
+  }
+
+  img {
+    width: 100%;
+  }
+}
+
+// メニューを開く・閉じるボタン（スマホだけ）
+.l-header__toggle {
+  display: grid;
+  place-items: center;
+  width: g.rem(44);
+  height: g.rem(44);
+  margin-right: g.rem(-8); // 押せる範囲を広げたぶん、見た目の位置をカンプに合わせる
+
+  @include g.mq(lg) {
+    display: none;
+  }
+}
+
+.l-header__toggle-close {
+  display: none;
+}
+
+.l-header.is-open .l-header__toggle-open {
+  display: none;
+}
+
+.l-header.is-open .l-header__toggle-close {
+  display: block;
+}
+
+// メニュー（スマホ：ヘッダーの下に開く紺の板）
+.l-header__menu {
+  position: fixed;
+  inset: g.rem(60) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: g.rem(40);
+  align-items: center;
+  padding: g.rem(60) g.rem(40);
+  overflow-y: auto;
+  visibility: hidden;
+  background-color: g.$color-main;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  @include g.mq(lg) {
+    position: static;
+    flex-direction: row;
+    gap: g.rclamp(16, 30, 1024, 1280);
+    padding: 0;
+    overflow: visible;
+    visibility: visible;
+    background-color: transparent;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.l-header.is-open .l-header__menu {
+  visibility: visible;
+  opacity: 1;
+}
+
+.l-header__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: g.rem(41);
+  align-items: center;
+  font-size: g.rem(16);
+  line-height: 1.5;
+  color: g.$color-white;
+
+  @include g.mq(lg) {
+    flex-direction: row;
+    gap: g.rclamp(8, 16, 1024, 1280);
+    font-size: g.rem(14);
+    font-weight: 500;
+    line-height: g.rem(24);
+    color: g.$color-text;
+  }
+}
+
+// PCだけ、メニューのあいだに「／」を入れる
+.l-header__nav-item {
+  @include g.mq(lg) {
+    display: flex;
+    gap: g.rclamp(8, 16, 1024, 1280);
+
+    &:not(:first-child)::before {
+      content: "／";
+    }
+  }
+
+  // PCでマウスをのせると紺になる
+  a {
+    transition: color 0.3s;
+
+    @include g.mq(lg) {
+      &:hover {
+        color: g.$color-main;
+      }
+    }
+  }
+}
+
+.l-header__btns {
+  display: flex;
+  flex-direction: column;
+  gap: g.rem(32);
+  width: 100%;
+  max-width: g.rem(295);
+
+  @include g.mq(lg) {
+    flex-direction: row;
+    gap: g.rem(10);
+    width: auto;
+    max-width: none;
+  }
+}
+
+// ヘッダーのボタン（資料ダウンロード／お問い合わせ）
+.l-header__btn {
+  display: grid;
+  place-items: center;
+  height: g.rem(68);
+  font-size: g.rem(16);
+  font-weight: 500;
+  line-height: 1.25;
+  border: 1px solid g.$color-white;
+  transition: background-color 0.3s, color 0.3s;
+
+  @include g.mq(lg) {
+    width: g.rclamp(140, 176, 1024, 1280);
+    font-size: g.rem(14);
+    border-color: g.$color-main;
+  }
+}
+
+// 枠線（スマホ：白い枠／PC：紺の枠＋白背景。マウスをのせると紺に塗りつぶす）
+.l-header__btn--outline {
+  color: g.$color-white;
+
+  @include g.mq(lg) {
+    color: g.$color-main;
+    background-color: g.$color-white;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      @include g.mq(lg) {
+        color: g.$color-white;
+        background-color: g.$color-main;
+      }
+    }
+  }
+}
+
+// 塗りつぶし（スマホ：白／PC：紺。マウスをのせると濃い紺）
+.l-header__btn--fill {
+  color: g.$color-main;
+  background-color: g.$color-white;
+
+  @include g.mq(lg) {
+    color: g.$color-white;
+    background-color: g.$color-main;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      @include g.mq(lg) {
+        background-color: g.$color-main-dark;
+        border-color: g.$color-main-dark;
+      }
+    }
+  }
+}

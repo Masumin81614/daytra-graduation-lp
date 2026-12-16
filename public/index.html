@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Standard｜世界で活躍できるグローバルな人材を育てる</title>
+  <meta name="description" content="Global Standardは、ビジネス英語研修・異文化コミュニケーション研修・ビジネス留学サポートプログラムで、世界で活躍できるグローバルな人材を育てる研修会社です。導入事例や資料ダウンロードもご覧いただけます。">
+  <!-- 公開URLは未定のため example.com で仮置き。決まったら canonical・og:url・og:image・構造化データを入れかえる -->
+  <link rel="canonical" href="https://example.com/">
+  <!-- ポートフォリオなので、ずっと入れたまま（架空の会社が検索に出ないように） -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- OGP（SNSでシェアされたときの表示） -->
+  <meta property="og:title" content="Global Standard｜世界で活躍できるグローバルな人材を育てる">
+  <meta property="og:description" content="Global Standardは、ビジネス英語研修・異文化コミュニケーション研修・ビジネス留学サポートプログラムで、世界で活躍できるグローバルな人材を育てる研修会社です。導入事例や資料ダウンロードもご覧いただけます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/img/ogp.png">
+  <meta property="og:site_name" content="Global Standard">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- アイコン -->
+  <link rel="icon" href="./img/favicon.ico">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+
+  <!-- フォント（使う太さだけ）：Noto Sans JP 400・500・700／Fira Sans 500・700 の斜体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@1,500;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- ファーストビューの画像を先に読み込む（画像は /section ファーストビュー のときにFigmaから書き出す） -->
+  <link rel="preload" as="image" href="./img/fv-sp.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/fv-pc.webp" media="(min-width: 768px)" fetchpriority="high">
+
+  <!-- Swiper（スライダー）のCSS。自分のCSSで上書きできるように先に読み込む -->
+  <link rel="stylesheet" href="./css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./css/style.min.css">
+
+  <!-- 構造化データ（会社の情報）。住所・電話はカンプの架空の値 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Global Standard",
+    "url": "https://example.com/",
+    "logo": "https://example.com/img/logo.svg",
+    "telephone": "06-123-4567",
+    "faxNumber": "06-123-4568",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "550-1000",
+      "addressRegion": "大阪府",
+      "addressLocality": "大阪市西区",
+      "streetAddress": "土佐堀9-5-5",
+      "addressCountry": "JP"
+    }
+  }
+  </script>
+</head>
+<body id="top">
+
+  <!-- ヘッダー -->
+  <header class="l-header js-header">
+    <div class="l-header__inner">
+      <a class="l-header__logo" href="./index.html">
+        <img src="./img/logo.svg" alt="Global Standard" width="279" height="31">
+      </a>
+
+      <!-- スマホ：メニューを開く・閉じるボタン -->
+      <button class="l-header__toggle js-menu-toggle" type="button" aria-controls="header-menu" aria-expanded="false" aria-label="メニューを開く">
+        <img class="l-header__toggle-open" src="./img/icon-menu.svg" alt="" width="27" height="18">
+        <img class="l-header__toggle-close" src="./img/icon-close.svg" alt="" width="27" height="22">
+      </button>
+
+      <!-- メニュー（スマホでは開閉、PCでは横に並ぶ） -->
+      <div class="l-header__menu" id="header-menu">
+        <nav class="l-header__nav" aria-label="メインメニュー">
+          <ul class="l-header__nav-list">
+            <li class="l-header__nav-item"><a href="./index.html" aria-current="page">トップ</a></li>
+            <li class="l-header__nav-item"><a href="./about.html">当社について</a></li>
+            <li class="l-header__nav-item"><a href="./service.html">サービス</a></li>
+            <li class="l-header__nav-item"><a href="./case.html">導入事例</a></li>
+            <li class="l-header__nav-item"><a href="./news.html">お知らせ</a></li>
+          </ul>
+        </nav>
+        <div class="l-header__btns">
+          <a class="l-header__btn l-header__btn--outline" href="./download.html">資料ダウンロード</a>
+          <a class="l-header__btn l-header__btn--fill" href="./contact.html">お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ファーストビュー -->
+    <section class="p-fv" id="fv">
+      <div class="p-fv__inner">
+        <!-- 背景の写真（Swiperで3枚がスライドする。設定は main.js の initFvSlider） -->
+        <div class="p-fv__slider swiper js-fv-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <picture>
+                <source srcset="./img/fv-pc.webp" media="(min-width: 768px)" width="1920" height="1280">
+                <img class="p-fv__img" src="./img/fv-sp.webp" alt="オフィスのソファで話し合うビジネスパーソンたち" width="706" height="1280" fetchpriority="high">
+              </picture>
+            </div>
+            <div class="swiper-slide">
+              <picture>
+                <source srcset="./img/fv-pc-02.webp" media="(min-width: 768px)" width="1920" height="1280">
+                <img class="p-fv__img" src="./img/fv-sp-02.webp" alt="海の見える芝生でボールを使って遊ぶ人たち" width="706" height="1280" fetchpriority="low">
+              </picture>
+            </div>
+            <div class="swiper-slide">
+              <picture>
+                <source srcset="./img/fv-pc-03.webp" media="(min-width: 768px)" width="1920" height="1440">
+                <img class="p-fv__img p-fv__img--pc-lower" src="./img/fv-sp-03.webp" alt="ノートパソコンを囲んで笑顔で話す4人" width="706" height="1280" fetchpriority="low">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <h1 class="p-fv__title">
+          <span class="p-fv__title-en" lang="en">
+            <span class="p-fv__title-text">YOU CAN <br class="u-sp-only">CHANGE<br>THE WORLD</span>
+          </span>
+          <span class="p-fv__title-ja">
+            <span class="p-fv__title-text">世界で活躍できるグローバルな人材を育てる</span>
+          </span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- 当社について -->
+    <section class="p-about" id="about">
+      <div class="p-about__inner l-container">
+        <h2 class="p-about__title c-section-title">
+          <span class="c-section-title__en" lang="en">ABOUT US</span>
+          <span class="c-section-title__ja">当社について</span>
+        </h2>
+        <div class="p-about__text">
+          <p>急速に広がったグローバル社会に対応できる人材を育成することで、文化・言語の垣根を越えたコミュニケーションを活発にし、一人でも多くの人が豊かに暮らせる世界を実現することを使命とする。</p>
+          <p>コミュニケーションスキル習得をサポートすることで一人でも多くのビジネスパーソンの視野を広げ、世界を舞台に新しい相乗効果を生む未来を創造する。</p>
+          <p>文化の垣根を越えた人と人とのつながりが新しい価値を生むことを信念とする。</p>
+        </div>
+        <!-- 紺の写真パネル（飾り） -->
+        <div class="p-about__panel">
+          <img src="./img/about-bg.webp" alt="" width="1920" height="1093" loading="lazy">
+        </div>
+        <img class="p-about__img" src="./img/about-img.webp" alt="ホワイトボードの前で説明する女性と、机を囲んで話を聞く4人" width="1440" height="960" loading="lazy">
+        <a class="p-about__more c-link-more c-link-more--white" href="./about.html" aria-label="View more：当社について">
+          <span class="c-link-more__text" lang="en">View more</span>
+          <span class="c-link-more__arrow"><span class="c-link-more__line"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- サービス -->
+    <section class="p-service" id="service">
+      <div class="p-service__inner l-container">
+        <h2 class="p-service__heading c-section-title">
+          <span class="c-section-title__en" lang="en">SERVICE</span>
+          <span class="c-section-title__ja">サービス</span>
+        </h2>
+        <ul class="p-service__cards">
+          <li class="p-service__card">
+            <div class="p-service__visual">
+              <img class="p-service__img" src="./img/service-01.webp" alt="テーブルを囲んで打ち合わせをする若い人たち" width="800" height="1068" loading="lazy">
+              <span class="p-service__number" aria-hidden="true">01</span>
+              <h3 class="p-service__title"><span class="p-service__title-text">ビジネス英語研修</span></h3>
+            </div>
+            <div class="p-service__text">
+              <p>ビジネス英会話はこれからの時代、すべてのビジネスパーソンが学ぶべき必須スキルと考えおります。海外にビジネス展開する際にはもちろんのこと、日本国内でも英会話コミュニケーションができることによってチャンスが掴める場面があります。</p>
+            </div>
+          </li>
+          <li class="p-service__card">
+            <div class="p-service__visual">
+              <img class="p-service__img" src="./img/service-02.webp" alt="色あざやかな民族衣装を着た、笑顔の女性たち" width="800" height="1068" loading="lazy">
+              <span class="p-service__number" aria-hidden="true">02</span>
+              <h3 class="p-service__title"><span class="p-service__title-text">異文化<br>コミュニケーション研修</span></h3>
+            </div>
+            <div class="p-service__text">
+              <p>急速にグローバル化が進んでおり、ビジネスの場面に限らず様々な文化的背景を持つ者同士の交流はもはや日常的な光景となりました。</p>
+              <p>言語や文化が異なる相手を理解することで世界が広がり、新たなビジネスチャンスに巡り会うことは少なくありません。</p>
+            </div>
+          </li>
+          <li class="p-service__card">
+            <div class="p-service__visual">
+              <img class="p-service__img" src="./img/service-03.webp" alt="ノートパソコンを囲んで笑顔で話す3人" width="800" height="1068" loading="lazy">
+              <span class="p-service__number" aria-hidden="true">03</span>
+              <h3 class="p-service__title"><span class="p-service__title-text">ビジネス留学<br>サポートプログラム</span></h3>
+            </div>
+            <div class="p-service__text">
+              <p>将来的に海外で働きたい方に向けた講座をご用意しております。一般的には3ヶ月〜1年の期間で基本的な英会話スキルと、海外でのビジネスマナー習得を目指します。</p>
+              <p>通常の語学留学では得られないビジネスの場で通用するコミュニケーションスキル習得に重点をおいておりますので、海外でビジネス展開する際に自信を持って活動することができるようになります。</p>
+            </div>
+          </li>
+        </ul>
+        <a class="p-service__more c-link-more" href="./service.html" aria-label="View more：サービス">
+          <span class="c-link-more__text" lang="en">View more</span>
+          <span class="c-link-more__arrow"><span class="c-link-more__line"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 導入事例 -->
+    <section class="p-works" id="works">
+    </section>
+
+    <!-- お知らせ -->
+    <section class="p-news" id="news">
+    </section>
+
+    <!-- CTA（資料ダウンロード／お問い合わせ） -->
+    <section class="p-cta" id="cta">
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="l-footer">
+    <div class="l-footer__inner">
+      <a class="l-footer__logo" href="./index.html">
+        <img src="./img/logo-white.svg" alt="Global Standard" width="279" height="31" loading="lazy">
+      </a>
+      <address class="l-footer__address">
+        〒550-1000　大阪市西区土佐堀9-5-5<br>
+        TEL　<a href="tel:06-123-4567">06-123-4567</a><br>
+        FAX　06-123-4568
+      </address>
+      <p class="l-footer__copyright"><small>©2021 Global Standard. All Rights Reserved.</small></p>
+    </div>
+    <a class="l-footer__pagetop" href="#top">
+      <img src="./img/icon-pagetop.svg" alt="ページの上に戻る" width="40" height="40" loading="lazy">
+    </a>
+  </footer>
+
+  <script src="./js/swiper-bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

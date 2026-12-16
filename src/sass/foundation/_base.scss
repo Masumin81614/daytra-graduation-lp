@@ -1,0 +1,33 @@
+@use "../global" as g;
+
+// サイト全体の基本の文字
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: g.$font-ja;
+  font-size: g.rem(16);
+  line-height: 1.8;
+  color: g.$color-text;
+  background-color: g.$color-white;
+}
+
+// ハンバーガーメニューを開いている間は、後ろのページを動かさない（main.js の initHeaderMenu が付け外しする）
+body.is-menu-open {
+  overflow: hidden;
+}
+
+// キーボード（Tabキー）で操作したときだけ、今どこを選んでいるかの枠を出す
+// マウスでクリックしたときは出ない
+:focus-visible {
+  outline: 2px solid g.$color-accent;
+  outline-offset: 2px;
+}
+
+// スマホの入力欄は16px以上（小さいと、入力したときに画面が勝手に拡大される）
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}

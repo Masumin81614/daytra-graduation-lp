@@ -1,0 +1,73 @@
+@use "../global" as g;
+
+// ファーストビュー（右に寄せた大きな写真のスライドの左下に、キャッチコピーを重ねる）
+.p-fv {
+  padding-bottom: g.rclamp(0, 150, 375, 1280);
+  overflow: hidden;
+}
+
+// 写真とキャッチコピーをまとめる箱。右は画面の端まで伸ばす
+// 左の余白は、大きな画面では中身の幅（$content-width）の左端にそろえる
+.p-fv__inner {
+  position: relative;
+  margin-left: max(#{g.rclamp(41, 90, 375, 1280)}, calc(50% - #{g.$content-width} / 2));
+}
+
+.p-fv__img {
+  width: 100%;
+  height: g.rclamp(607, 700, 375, 1280);
+  object-fit: cover;
+
+  // 大きな画面では写真が横長に切り取られる。顔が切れたり文字が重なったりしないように、
+  // 高さを少し伸ばして（2560pxで820px）、写真の上寄りを見せる
+  @include g.mq(xl) {
+    height: g.rclamp(700, 820, 1440, 2560);
+    object-position: 50% 20%;
+  }
+}
+
+// 3枚目の写真：左の女性の顔に文字が重ならないように、少し下寄りを見せる
+.p-fv__img--pc-lower {
+  @include g.mq(xl) {
+    object-position: 50% 42%;
+  }
+}
+
+// キャッチコピー（写真の左端から少しはみ出す）
+.p-fv__title {
+  position: absolute;
+  z-index: 2; // Swiper（z-index: 1）より手前に出す
+  right: 0;
+  bottom: g.rclamp(20, 60, 375, 1280);
+  left: g.rclamp(-20, -40, 375, 1280);
+  font-weight: 500;
+  pointer-events: none; // 文字の上からでも、指で写真をスライドできるように
+}
+
+// 英語のコピー。白い背景は、中の文字（__title-text）に行ごとにつく
+.p-fv__title-en {
+  display: block;
+  font-family: g.$font-en;
+  font-size: g.rclamp(40, 60, 375, 1280);
+  font-style: italic;
+  line-height: g.rclamp(56, 88, 375, 1280);
+  color: g.$color-main;
+}
+
+.p-fv__title-text {
+  background-color: g.$color-white;
+}
+
+// 日本語のコピー（紺の背景に白い文字）
+.p-fv__title-ja {
+  display: block;
+  margin-top: g.rclamp(12, 8, 375, 1280);
+  font-size: g.rclamp(16, 20, 375, 1280);
+  font-weight: 700;
+  line-height: 1.45;
+  color: g.$color-white;
+
+  .p-fv__title-text {
+    background-color: g.$color-main;
+  }
+}

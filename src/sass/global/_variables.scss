@@ -1,0 +1,32 @@
+// =========================================
+// 変数（案件ごとに /kickoff で埋める）
+// =========================================
+
+// 色
+$color-main: #023e78;        // メインの紺
+$color-main-dark: #002a52;   // マウスをのせたときの濃い紺
+$color-bg-light: #edf3f8;    // 薄い水色の背景
+$color-accent: #fff400;      // 黄色（View more の枠・矢印）
+$color-accent-pink: #e61264; // 必須マーク・カテゴリーのラベル
+$color-text: #1a1a1a;        // 文字の色・フッターの背景
+$color-text-light: #888888;  // 日付など薄い文字
+$color-white: #fff;
+
+// フォント
+$font-ja: "Noto Sans JP", sans-serif; // 500・700
+$font-en: "Fira Sans", sans-serif;    // 500・700 の斜体（italic）
+
+// 幅
+$content-width: 1100px; // 中身の最大幅（大きな画面ではここで止まる）
+$content-padding-sp: 20px; // スマホの左右の余白
+
+// カンプの幅（rclamp の基準）
+$design-sp: 375;
+$design-pc: 1280; // この案件のPCカンプは1280px。rclamp は (最小, 最大, 375, 1280) で書く
+
+// 画面の幅の境界線（スマホ優先：ここから上で上書きする）
+$breakpoints: (
+  "md": "screen and (min-width: 768px)",  // タブレット以上
+  "lg": "screen and (min-width: 1024px)", // PC以上
+  "xl": "screen and (min-width: 1440px)"  // 大きな画面（必要なときだけ）
+) !default;
