@@ -1,0 +1,126 @@
+@use "../global" as g;
+
+// CTA（写真の上に DOWNLOAD／CONTACT。全ページ共通）　スマホ：縦に2つ　／　タブレット以上：横に2つ
+.p-cta {
+  display: grid;
+
+  @include g.mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.p-cta__item {
+  --cta-color: #{g.$color-main}; // 写真に重ねる色
+
+  position: relative;
+  isolation: isolate; // 背景の写真（z-index: -1）を、この箱の中だけで重ねる
+  display: grid;
+  justify-items: center;
+  padding: g.rclamp(35, 52, 375, 1280) g.$content-padding-sp g.rclamp(36, 52, 375, 1280);
+  overflow: hidden;
+  color: g.$color-white;
+}
+
+.p-cta__item--download {
+  --cta-color: #{g.$color-main-light};
+}
+
+// 背景の写真
+.p-cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--cta-color); // 写真が出るまでの間も、白い文字が読めるように
+
+  // 写真の上に重ねる色（80%）
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-color: var(--cta-color);
+    opacity: 0.8;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// CONTACTの写真は、カンプに合わせて少し拡大し、上寄りを見せる
+.p-cta__item--contact .p-cta__bg img {
+  object-position: 50% 27%;
+  transform: scale(1.105);
+}
+
+.p-cta__title {
+  text-align: center;
+}
+
+.p-cta__title-en {
+  display: block;
+  font-family: g.$font-en;
+  font-size: g.rclamp(40, 60, 375, 1280);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.p-cta__title-ja {
+  display: block;
+  margin-top: g.rem(6);
+  font-size: g.rem(16);
+  font-weight: 700;
+  line-height: calc(23 / 16);
+}
+
+// 黄色い枠のボタン
+.p-cta__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: g.rclamp(295, 315, 375, 1280);
+  height: g.rclamp(77, 98, 375, 1280);
+  margin-top: g.rclamp(40, 37, 375, 1280);
+  font-family: g.$font-en;
+  font-size: g.rclamp(16, 24, 375, 1280);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  color: g.$color-accent;
+  border: 2px solid g.$color-accent;
+  transition: background-color 0.3s, color 0.3s;
+
+  @include g.mq(lg) {
+    border-width: 3px;
+  }
+
+  // マウスをのせると、黄色で塗りつぶして文字と矢印を黒にし、矢印を少し右へ
+  @include g.hover {
+    color: g.$color-text;
+    background-color: g.$color-accent;
+
+    .p-cta__arrow {
+      transform: translateX(g.rem(8));
+    }
+  }
+
+  // 枠が黄色なので、キーボードで選んだときの枠は白にする
+  &:focus-visible {
+    outline-color: g.$color-white;
+  }
+}
+
+// 右の矢印（SVGの形に切り抜いて、文字と同じ色をつける）
+.p-cta__arrow {
+  position: absolute;
+  top: calc(50% - #{g.rem(7)});
+  right: g.rclamp(18, 29, 375, 1280); // 枠の太さ（2px・3px）を引いた位置
+  width: g.rem(20);
+  height: g.rem(14);
+  background-color: currentcolor;
+  mask: url("../img/icon-arrow-right.svg") center / contain no-repeat;
+  transition: transform 0.3s;
+}
