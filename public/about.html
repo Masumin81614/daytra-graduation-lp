@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>当社について｜Global Standard</title>
+  <meta name="description" content="Global Standardの社会的使命（MISSION）と企業理念（VISION）、会社概要、役員をご紹介します。人財育成を通じて、文化や言語の垣根を越え、一人でも多くの人が豊かに暮らせる世界の実現を目指す研修会社です。">
+  <!-- 公開URLは未定のため example.com で仮置き。決まったら canonical・og:url・og:image・構造化データを入れかえる -->
+  <link rel="canonical" href="https://example.com/about.html">
+  <!-- ポートフォリオなので、ずっと入れたまま（架空の会社が検索に出ないように） -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- OGP（SNSでシェアされたときの表示） -->
+  <meta property="og:title" content="当社について｜Global Standard">
+  <meta property="og:description" content="Global Standardの社会的使命（MISSION）と企業理念（VISION）、会社概要、役員をご紹介します。人財育成を通じて、文化や言語の垣根を越え、一人でも多くの人が豊かに暮らせる世界の実現を目指す研修会社です。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://example.com/about.html">
+  <meta property="og:image" content="https://example.com/img/ogp.png">
+  <meta property="og:site_name" content="Global Standard">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- アイコン -->
+  <link rel="icon" href="./img/favicon.ico">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+
+  <!-- フォント（使う太さだけ）：Noto Sans JP 400・500・700／Fira Sans 500・700 の斜体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@1,500;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- 見出し帯の写真を先に読み込む（画像は /section 見出し帯 のときにFigmaから書き出す） -->
+  <link rel="preload" as="image" href="./img/page-header-about.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="./css/style.min.css">
+
+  <!-- 構造化データ（パンくず：トップ ＞ 当社について） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "トップ",
+        "item": "https://example.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "当社について",
+        "item": "https://example.com/about.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+
+  <!-- ヘッダー -->
+  <header class="l-header js-header">
+    <div class="l-header__inner">
+      <a class="l-header__logo" href="./index.html">
+        <img src="./img/logo.svg" alt="Global Standard" width="279" height="31">
+      </a>
+
+      <!-- スマホ：メニューを開く・閉じるボタン -->
+      <button class="l-header__toggle js-menu-toggle" type="button" aria-controls="header-menu" aria-expanded="false" aria-label="メニューを開く">
+        <img class="l-header__toggle-open" src="./img/icon-menu.svg" alt="" width="27" height="18">
+        <img class="l-header__toggle-close" src="./img/icon-close.svg" alt="" width="27" height="22">
+      </button>
+
+      <!-- メニュー（スマホでは開閉、PCでは横に並ぶ） -->
+      <div class="l-header__menu" id="header-menu">
+        <nav class="l-header__nav" aria-label="メインメニュー">
+          <ul class="l-header__nav-list">
+            <li class="l-header__nav-item"><a href="./index.html">トップ</a></li>
+            <li class="l-header__nav-item"><a href="./about.html" aria-current="page">当社について</a></li>
+            <li class="l-header__nav-item"><a href="./service.html">サービス</a></li>
+            <li class="l-header__nav-item"><a href="./case.html">導入事例</a></li>
+            <li class="l-header__nav-item"><a href="./news.html">お知らせ</a></li>
+          </ul>
+        </nav>
+        <div class="l-header__btns">
+          <a class="l-header__btn l-header__btn--outline" href="./download.html">資料ダウンロード</a>
+          <a class="l-header__btn l-header__btn--fill" href="./contact.html">お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ページの見出し帯 -->
+    <section class="p-page-header" id="page-header">
+    </section>
+
+    <!-- パンくず -->
+    <nav class="c-breadcrumb" aria-label="パンくず">
+    </nav>
+
+    <!-- 理念（MISSION／VISION） -->
+    <section class="p-philosophy" id="philosophy">
+    </section>
+
+    <!-- 会社概要 -->
+    <section class="p-company" id="company">
+    </section>
+
+    <!-- 役員紹介 -->
+    <section class="p-staff" id="staff">
+    </section>
+
+    <!-- CTA（資料ダウンロード／お問い合わせ） -->
+    <section class="p-cta" id="cta">
+      <div class="p-cta__item p-cta__item--download">
+        <!-- 背景の写真（飾り） -->
+        <div class="p-cta__bg">
+          <img src="./img/cta-download.webp" alt="" width="1440" height="953" loading="lazy">
+        </div>
+        <h2 class="p-cta__title">
+          <span class="p-cta__title-en" lang="en">DOWNLOAD</span>
+          <span class="p-cta__title-ja">資料ダウンロード</span>
+        </h2>
+        <a class="p-cta__btn" href="./download.html" aria-label="View more：資料ダウンロード">
+          <span lang="en">View more</span>
+          <span class="p-cta__arrow"></span>
+        </a>
+      </div>
+      <div class="p-cta__item p-cta__item--contact">
+        <!-- 背景の写真（飾り） -->
+        <div class="p-cta__bg">
+          <img src="./img/cta-contact.webp" alt="" width="1920" height="1280" loading="lazy">
+        </div>
+        <h2 class="p-cta__title">
+          <span class="p-cta__title-en" lang="en">CONTACT</span>
+          <span class="p-cta__title-ja">お問い合わせ</span>
+        </h2>
+        <a class="p-cta__btn" href="./contact.html" aria-label="View more：お問い合わせ">
+          <span lang="en">View more</span>
+          <span class="p-cta__arrow"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="l-footer">
+    <div class="l-footer__inner">
+      <a class="l-footer__logo" href="./index.html">
+        <img src="./img/logo-white.svg" alt="Global Standard" width="279" height="31" loading="lazy">
+      </a>
+      <address class="l-footer__address">
+        〒550-1000　大阪市西区土佐堀9-5-5<br>
+        TEL　<a href="tel:06-123-4567">06-123-4567</a><br>
+        FAX　06-123-4568
+      </address>
+      <p class="l-footer__copyright"><small>©2021 Global Standard. All Rights Reserved.</small></p>
+    </div>
+    <a class="l-footer__pagetop" href="#top">
+      <img src="./img/icon-pagetop.svg" alt="ページの上に戻る" width="40" height="40" loading="lazy">
+    </a>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
