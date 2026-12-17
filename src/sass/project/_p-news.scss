@@ -1,0 +1,129 @@
+@use "../global" as g;
+
+// お知らせ（ななめの水色背景の上に、白い箱で新しい記事を3件並べる）
+.p-news {
+  position: relative;
+  isolation: isolate; // 後ろの背景（z-index: -1）を、このセクションの中だけで重ねる
+  padding-block: g.rem(60) g.rem(186);
+  overflow: hidden;
+
+  @include g.mq(lg) {
+    padding-block: g.rem(165) g.rem(160);
+  }
+
+  // ななめの水色背景。--slope は左右の高さの差。PCでは下がセクションの外まで続き、そこで切れる
+  &::before {
+    --slope: 15.52vw;
+
+    position: absolute;
+    inset: g.rem(177) 0 g.rem(100);
+    z-index: -1;
+    content: "";
+    background-color: g.$color-bg-light;
+    clip-path: polygon(0 0, 100% var(--slope), 100% 100%, 0 calc(100% - var(--slope)));
+
+    @include g.mq(lg) {
+      --slope: min(17.58vw, #{g.rem(340)});
+
+      inset: g.rem(487) 0 g.rem(-89);
+    }
+  }
+}
+
+// スマホ：見出し → 白い箱 → View more　／　PC：上の段に見出しとView more、下の段に白い箱
+.p-news__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include g.mq(lg) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: g.rem(80);
+    align-items: center;
+  }
+}
+
+// 白い箱
+.p-news__list {
+  width: 100%;
+  max-width: g.rem(768);
+  padding: g.rem(40) g.rem(20);
+  margin: g.rem(60) auto 0;
+  background-color: g.$color-white;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+
+  @include g.mq(md) {
+    padding: g.rem(60) g.rem(40) g.rem(40);
+  }
+
+  @include g.mq(lg) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+.p-news__more {
+  justify-self: end;
+  margin-top: g.rem(31);
+
+  @include g.mq(lg) {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+// 記事1件（行の全体がリンク）
+.p-news__item {
+  border-bottom: 1px solid g.$color-border;
+}
+
+.p-news__link {
+  display: grid;
+  gap: g.rem(20);
+  padding-block: g.rem(16) g.rem(30);
+
+  @include g.mq(md) {
+    padding-block: g.rem(25) g.rem(30);
+  }
+
+  // 白い箱の上では黄色い枠が見えにくいので、紺にする
+  &:focus-visible {
+    outline-color: g.$color-main;
+  }
+}
+
+// スマホでは、1件目の上の余白をなくす（箱の余白だけにする）
+.p-news__item:first-child .p-news__link {
+  padding-top: 0;
+
+  @include g.mq(md) {
+    padding-top: g.rem(25);
+  }
+}
+
+// カテゴリーと日付
+.p-news__meta {
+  display: flex;
+  gap: g.rem(8);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.p-news__date {
+  font-size: g.rem(14);
+  font-weight: 500;
+  line-height: 1.2;
+  color: g.$color-text-light;
+}
+
+// タイトル（長いときは1行で切って「…」をつける）
+.p-news__title {
+  max-width: g.rem(648);
+  overflow: hidden;
+  font-size: g.rclamp(14, 16, 375, 1280);
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

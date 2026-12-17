@@ -8,3 +8,12 @@
   line-height: calc(20 / 14);
   border: 1px solid currentcolor;
 }
+
+// お知らせのカテゴリー（ピンク）
+.c-tag--category {
+  padding: g.rclamp(5, 7, 375, 1280) g.rclamp(19, 23, 375, 1280);
+  font-size: g.rclamp(12, 14, 375, 1280);
+  font-weight: 500;
+  line-height: 1.2;
+  color: g.$color-accent-pink;
+}
