@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: g.rclamp(78, 130, 375, 1280) g.$content-padding-sp g.rem(16); // ロゴがSVGで行間がないぶん、カンプより上を少し広げている
+  padding: g.rclamp(78, 130, 375, 1280) g.$content-padding-sp g.rclamp(10, 16, 375, 1280); // ロゴがSVGで行間がないぶん、カンプより上を少し広げている
 }
 
 .l-footer__logo {
@@ -32,7 +32,7 @@
 }
 
 .l-footer__copyright {
-  margin-top: g.rclamp(38, 76, 375, 1280);
+  margin-top: g.rclamp(36, 76, 375, 1280);
   font-size: g.rclamp(12, 14, 375, 1280);
   font-weight: 500;
   text-align: center;
