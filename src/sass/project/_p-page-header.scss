@@ -1,0 +1,74 @@
+@use "../global" as g;
+
+// ページの見出し帯（下層ページ共通。写真の左に紺の斜めの板と、ページの見出しを重ねる）
+// 写真と文字は、ページごとにHTMLで入れかえる
+.p-page-header {
+  // 見出しの左の位置。紺の板の下の角も、同じ位置にそろえる
+  // 大きな画面では、中身の幅と一緒に中央へ寄せる（420px = カンプの幅の半分640px − 左の220px）
+  --title-left: max(#{g.rclamp(20, 220, 375, 1280)}, calc(50% - #{g.rem(420)}));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: g.rem(250);
+  padding-left: var(--title-left);
+
+  // 紺の斜めの板
+  &::before {
+    position: absolute;
+    z-index: 1; // 写真より手前に出す
+    inset: 0 auto 0 0;
+    width: calc(var(--title-left) + #{g.rem(146)}); // 146px = 板の上と下の幅の差（斜めの部分）
+    content: "";
+    background-color: rgba(g.$color-main, 0.8);
+    clip-path: polygon(0 0, 100% 0, calc(100% - #{g.rem(146)}) 100%, 0 100%);
+  }
+}
+
+// 背景の写真（上にうすい黒を重ねて、少し暗くする）
+.p-page-header__bg {
+  position: absolute;
+  inset: 0;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-color: rgba(g.$color-text, 0.2);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// 見出し（英語と日本語の2行。それぞれ白い背景がつく）
+.p-page-header__title {
+  position: relative;
+  z-index: 2; // 写真と紺の板より手前に出す
+  display: flex;
+  flex-direction: column;
+  gap: g.rem(8);
+  align-items: flex-start;
+  color: g.$color-main;
+}
+
+.p-page-header__title-en {
+  font-family: g.$font-en;
+  font-size: g.rclamp(32, 60, 375, 1280);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  background-color: g.$color-white;
+}
+
+.p-page-header__title-ja {
+  font-size: g.rclamp(16, 20, 375, 1280);
+  font-weight: 700;
+  line-height: 1.45;
+  background-color: g.$color-white;
+}

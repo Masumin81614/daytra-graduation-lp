@@ -28,8 +28,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@1,500;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- 見出し帯の写真を先に読み込む（画像は /section 見出し帯 のときにFigmaから書き出す） -->
-  <link rel="preload" as="image" href="./img/page-header-about.webp" fetchpriority="high">
+  <!-- 見出し帯の写真を先に読み込む -->
+  <link rel="preload" as="image" href="./img/page-header-about-sp.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/page-header-about-pc.webp" media="(min-width: 768px)" fetchpriority="high">
 
   <link rel="stylesheet" href="./css/style.min.css">
 
@@ -92,6 +93,17 @@
   <main>
     <!-- ページの見出し帯 -->
     <section class="p-page-header" id="page-header">
+      <!-- 背景の写真（飾り） -->
+      <div class="p-page-header__bg">
+        <picture>
+          <source srcset="./img/page-header-about-pc.webp" media="(min-width: 768px)" width="1280" height="250">
+          <img src="./img/page-header-about-sp.webp" alt="" width="375" height="250" fetchpriority="high">
+        </picture>
+      </div>
+      <h1 class="p-page-header__title">
+        <span class="p-page-header__title-en" lang="en">ABOUT US</span>
+        <span class="p-page-header__title-ja">当社について</span>
+      </h1>
     </section>
 
     <!-- パンくず -->
