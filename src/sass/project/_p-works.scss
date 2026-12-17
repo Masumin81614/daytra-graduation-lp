@@ -1,0 +1,148 @@
+@use "../global" as g;
+
+// 導入事例（紺の写真背景の上に、お客様のロゴのカードを6枚並べる）
+.p-works {
+  position: relative;
+  isolation: isolate; // 背景の写真（z-index: -1）を、このセクションの中だけで重ねる
+  padding-block: g.rem(60);
+
+  @include g.mq(lg) {
+    padding-block: g.rem(100) g.rem(122);
+  }
+}
+
+// 背景の写真（画面いっぱいに敷く）
+.p-works__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: g.$color-main; // 写真が出るまでの間も、白い文字が読めるように
+
+  // 写真の上に重ねる紺（80%）
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-color: rgba(g.$color-main, 0.8);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// スマホ：見出し → カード → View more　／　PC：上の段に見出しとView more、下の段にカード
+.p-works__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include g.mq(lg) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: g.rem(80);
+    align-items: center;
+  }
+}
+
+.p-works__title {
+  color: g.$color-white;
+}
+
+// カードの並び（スマホ1列／タブレット2列／PC3列）
+.p-works__cards {
+  display: grid;
+  gap: g.rem(48);
+  margin-top: g.rem(46);
+
+  @include g.mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: g.rem(40);
+  }
+
+  @include g.mq(lg) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: g.rem(70) g.rclamp(40, 70, 1024, 1280);
+    margin-top: 0;
+  }
+}
+
+.p-works__more {
+  justify-self: end;
+  margin-top: g.rem(52);
+
+  @include g.mq(lg) {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+// カード1枚（全体がリンク）
+.p-works__card {
+  display: grid;
+  gap: g.rem(14);
+  color: g.$color-white;
+  text-decoration: none;
+
+  // マウスをのせると、矢印が黄色に変わって右にずれる
+  @include g.hover {
+    .p-works__arrow {
+      background-color: g.$color-accent;
+      transform: translateX(g.rem(10));
+    }
+  }
+}
+
+// ロゴをのせる白い板
+.p-works__visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background-color: g.$color-white;
+}
+
+.p-works__logo {
+  width: g.rem(160);
+  height: g.rem(160);
+  object-fit: contain;
+}
+
+// まわりに余白のある画像なので、ひとまわり大きく置く
+.p-works__logo--large {
+  width: g.rem(200);
+  height: g.rem(200);
+}
+
+// 横長のロゴ（カンプに合わせて、真ん中より少し上に置く）
+.p-works__logo--wide {
+  width: g.rem(190);
+  height: auto;
+  transform: translateY(g.rem(-7));
+}
+
+.p-works__name {
+  font-size: g.rem(16);
+  font-weight: 700;
+  line-height: calc(23 / 16);
+}
+
+// 研修コースのラベルと矢印
+.p-works__bottom {
+  display: flex;
+  gap: g.rem(8);
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 丸い矢印（SVGの形に切り抜いて、背景色で色をつける。ホバーで色を変えられるように）
+.p-works__arrow {
+  flex-shrink: 0;
+  width: g.rem(30);
+  height: g.rem(30);
+  background-color: g.$color-white;
+  mask: url("../img/icon-arrow.svg") center / contain no-repeat;
+  transition: background-color 0.3s, transform 0.3s;
+}

@@ -29,26 +29,29 @@
   width: g.rclamp(85, 122, 375, 1280);
   height: g.rclamp(42, 54, 375, 1280);
 
-  // 丸
+  // 丸（紺の文字版：塗るだけ。カンプは スマホ40px・PC51px）
   &::before {
     position: absolute;
-    top: 0;
+    top: 50%;
     right: 0;
-    height: 100%;
+    height: g.rclamp(40, 51, 375, 1280);
     aspect-ratio: 1;
     content: "";
     background-color: g.$color-accent;
-    border: 2px solid g.$color-accent;
     border-radius: 50%;
-
-    @include g.mq(lg) {
-      border-width: 3px;
-    }
+    transform: translateY(-50%);
   }
 }
 
+// 白い文字版の丸：線だけ。線の太さのぶん、ひとまわり大きい（スマホ42px・PC54px）
 .c-link-more--white .c-link-more__arrow::before {
+  height: 100%;
   background-color: transparent;
+  border: 2px solid g.$color-accent;
+
+  @include g.mq(lg) {
+    border-width: 3px;
+  }
 }
 
 // 線（マウスをのせると右に伸びる）

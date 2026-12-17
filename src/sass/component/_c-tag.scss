@@ -1,0 +1,10 @@
+@use "../global" as g;
+
+// ラベル（研修コース・お知らせのカテゴリーなど）。枠の色は文字の色と同じになる
+.c-tag {
+  padding: g.rem(5) g.rem(15);
+  font-size: g.rem(14);
+  font-weight: 700;
+  line-height: calc(20 / 14);
+  border: 1px solid currentcolor;
+}
